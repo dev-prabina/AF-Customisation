@@ -46,10 +46,14 @@ if [ ! -d "$WWW_DIR" ] || [ ! -w "$WWW_DIR" ] || [ ! -f "$WWW_DIR/css/styleJio.c
 fi
 
 NOSPACE="$(cat "$NOSPACE_FILE" 2>/dev/null || echo 0)"
-AVAIL_KB="$(df -k "$DATA_MOUNT" | tail -n 1 | awk '{print $4}')"
+RES_EBS="$(cat /sys/class/ubi/ubi0_1/reserved_ebs 2>/dev/null || echo NA)"
+DF_LINE="$(df -k "$DATA_MOUNT" | tail -n 1)"
+TOTAL_KB="$(printf '%s\n' "$DF_LINE" | awk '{print $2}')"
+AVAIL_KB="$(printf '%s\n' "$DF_LINE" | awk '{print $4}')"
 if [ "$NOSPACE" = "1" ] || [ -z "$AVAIL_KB" ] || [ "$AVAIL_KB" -lt 1024 ]; then
-    echo "[FAIL] Insufficient free space on $DATA_MOUNT (${AVAIL_KB:-0} KiB free, nospace=$NOSPACE)." >&2
-    echo "       Do NOT delete system files. See UBIFS recovery in JODU51741_NetCraft_Interface.md." >&2
+    echo "[FAIL] Insufficient free space on $DATA_MOUNT (${AVAIL_KB:-0} KiB free of ${TOTAL_KB:-?} KiB, reserved_ebs=$RES_EBS, nospace=$NOSPACE)." >&2
+    echo "       Stock JODU51741 firmware caps usrfs at 21 LEBs inside a 96-LEB volume." >&2
+    echo "       Do NOT delete system files. Expand /data cleanly first per README.md / JODU51741_NetCraft_Interface.md." >&2
     exit 3
 fi
 echo "[PASS] Device OK: $MODEL | $SOC | $DATA_MOUNT free=${AVAIL_KB} KiB"

@@ -226,8 +226,45 @@ Before modifying any target file, `create_backup()` creates a timestamped direct
 | `exit 2`: Multiple ADB devices | Pass `-Serial <id>` explicitly when multiple Android/ADB devices are attached. |
 | `exit 3`: Missing payload / hash mismatch | Re-verify files against `manifests/SHA256SUMS.txt`. |
 | `exit 5`: Unsupported model or platform | Only `JODU51741` (`SDX65`/`SDXLEMUR`) is supported. |
-| `exit 6`: Insufficient `/data` space / `nospace=1` | Perform a verified offline UBIFS capacity backup & `mkfs.ubifs -m 4096 -e 253952 -c <reserved_ebs> -x lzo` recovery before retrying. |
+| `exit 6`: Insufficient `/data` space / `nospace=1` | Perform a verified offline UBIFS capacity backup & `mkfs.ubifs -m 4096 -e 253952 -c <reserved_ebs> -x lzo` recovery (procedure below) before retrying. |
 | Browser still displays old styles | Hard-refresh once (`Ctrl+Shift+R`) to clear prior cached `styleJio.css` / `scriptJio.js`. |
+
+### UBIFS `/data` (`0 KiB free`) Capacity Recovery Procedure
+
+Stock factory JODU51741 images often ship `usrfs` (`/dev/ubi0_1`) with a `21`-LEB superblock (`3,496` KiB total / `0` KiB free) inside a `96`-LEB (`23.2` MiB) UBI volume. Never delete `/data` files and never flash another device's `usrfs` image onto a different ODU. Recover full `~14 MiB` free capacity safely from **that router's own `/data` backup**:
+
+1. Verify geometry over SSH:
+   ```sh
+   ssh root@192.168.225.1 "df -k /data; cat /sys/class/ubi/ubi0_1/reserved_ebs /sys/class/ubi/ubi0_1/usable_eb_size"
+   ```
+   *(Expected: `96` reserved EBS and `253952` usable EB size.)*
+2. Stream a complete numeric-owner backup from the ODU to WSL Ubuntu / Linux (`mtd-utils`) and build `usrfs-expanded.ubifs`:
+   ```bash
+   mkdir -p ~/jodu51741-usrfs && cd ~/jodu51741-usrfs
+   ssh root@192.168.225.1 "tar -cf - -C /data ." > usrfs-backup.tar
+   mkdir -p rootfs_data && sudo tar --numeric-owner -xpf usrfs-backup.tar -C rootfs_data
+   sudo mkfs.ubifs -r rootfs_data -m 4096 -e 253952 -c 96 -x lzo -o usrfs-expanded.ubifs
+   sha256sum usrfs-expanded.ubifs
+   ```
+3. Stage to `/tmp`, verify checksum, stop `/data`-resident apps (`jio_edc.service`, `lighttpd`), perform a **clean** `umount /data` (abort if `umount` fails!), flash via `ubiupdatevol /dev/ubi0_1`, remount `/data`, and restart services:
+   ```bash
+   scp -O usrfs-expanded.ubifs root@192.168.225.1:/tmp/usrfs-expanded.ubifs
+   ssh root@192.168.225.1 '
+     set -e
+     sha256sum /tmp/usrfs-expanded.ubifs
+     systemctl stop jio_edc.service || true
+     start-stop-daemon -K -n lighttpd || killall lighttpd || true
+     sleep 1
+     umount /data
+     ubiupdatevol /dev/ubi0_1 /tmp/usrfs-expanded.ubifs
+     rm -f /tmp/usrfs-expanded.ubifs
+     systemctl start data.mount || mount -t ubifs ubi0:usrfs /data
+     systemctl start jio_edc.service || true
+     lighttpd -f /data/lighttpd.conf || true
+     df -h /data
+   '
+   ```
+4. Once `df -h /data` reports `~14M` free, run `install.sh` or `install.ps1` normally.
 
 ---
 
@@ -250,7 +287,7 @@ All verified screenshots reside in [`screenshots/`](screenshots/):
 | `.gitignore` | 54 | `d9d8ed90dc5f521e05568709446652f61ea7af5bb71fd5a0e80ef1bab7b62dfd` |
 | `deploy.py` | 32,003 | `766634eb3ca17f22f4e38863e3c209f08149aba642185503353426e6ce347657` |
 | `install.ps1` | 2,407 | `ef7baf9d285a19d0b73d59bafb41745be2cda9bad1eaf3078f6fbb44a4755505` |
-| `install.sh` | 7,565 | `1bf9fc191eb39e5bd2feeb9e185448d39cb467a39efb4f500ae3b6a2937a87be` |
+| `install.sh` | 7,895 | `2774d67d91551e48f4070f1ed53c429419024090634dd8e83508fe3208d1b5b6` |
 | `payload/css/argon-odu-light.css` | 51,220 | `415f58803356752e2e8b7f26256a673f384025f32287d844c29ad818c2f72577` |
 | `payload/css/styleJio.css` | 25,180 | `c8330a8ee8ccacc9cd4bf032749973b6c8b00c27a800bccee77a155125943f67` |
 | `payload/fonts/GoogleSans-Regular.woff2` | 53,304 | `9f6445c6bd91325575450f32dd35f9af8e380269bf4d0fbf79a645ab3e24bfbd` |
@@ -259,7 +296,7 @@ All verified screenshots reside in [`screenshots/`](screenshots/):
 | `payload/js/scriptJio.js` | 20,320 | `54ff3b8ac6110594b0e8a1993b202a6d9623c2db6e674c66b87bea2c951e2116` |
 | `payload/licenses/FONT_LICENSE.txt` | 1,410 | `f6983d75d2ca9209aba11434b640015ef01257c1f044ceb9470694f5aa5bd1aa` |
 | `payload/licenses/LICENSE` | 11,558 | `1eb85fc97224598dad1852b5d6483bbcf0aa8608790dcc657a5a2a761ae9c8c6` |
-| `README.md` | 16,863 | `1e73e10c64f2175305db31b178e15cd17f3f35c82dda9e33815040323e3d69a1` |
+| `README.md` | 19,584 | `ffcf508fce5daa25bf8509768ccb6789cb25a78c51aa8c6e6bb64be83c28af87` |
 | `reports/COMPATIBILITY_REPORT.md` | 1,962 | `990358b623971d5c64bdf69c0dbe89fe3bc8a9d99f48fb2ebe3e2a8c05b999d9` |
 | `reports/FONT_ANALYSIS.md` | 4,095 | `0295f6420b7e07fd4a41b023c50fb3fc4f69eb1b31c054a163f915eb72903865` |
 | `reports/FUNCTIONALITY_VERIFICATION.md` | 1,994 | `1d13a438a561f44814a0747cbf3addcb38124feb4ca0d9c47ffbc2fad2237637` |
@@ -342,10 +379,14 @@ if [ ! -d "$WWW_DIR" ] || [ ! -w "$WWW_DIR" ] || [ ! -f "$WWW_DIR/css/styleJio.c
 fi
 
 NOSPACE="$(cat "$NOSPACE_FILE" 2>/dev/null || echo 0)"
-AVAIL_KB="$(df -k "$DATA_MOUNT" | tail -n 1 | awk '{print $4}')"
+RES_EBS="$(cat /sys/class/ubi/ubi0_1/reserved_ebs 2>/dev/null || echo NA)"
+DF_LINE="$(df -k "$DATA_MOUNT" | tail -n 1)"
+TOTAL_KB="$(printf '%s\n' "$DF_LINE" | awk '{print $2}')"
+AVAIL_KB="$(printf '%s\n' "$DF_LINE" | awk '{print $4}')"
 if [ "$NOSPACE" = "1" ] || [ -z "$AVAIL_KB" ] || [ "$AVAIL_KB" -lt 1024 ]; then
-    echo "[FAIL] Insufficient free space on $DATA_MOUNT (${AVAIL_KB:-0} KiB free, nospace=$NOSPACE)." >&2
-    echo "       Do NOT delete system files. See UBIFS recovery in JODU51741_NetCraft_Interface.md." >&2
+    echo "[FAIL] Insufficient free space on $DATA_MOUNT (${AVAIL_KB:-0} KiB free of ${TOTAL_KB:-?} KiB, reserved_ebs=$RES_EBS, nospace=$NOSPACE)." >&2
+    echo "       Stock JODU51741 firmware caps usrfs at 21 LEBs inside a 96-LEB volume." >&2
+    echo "       Do NOT delete system files. Expand /data cleanly first per README.md / JODU51741_NetCraft_Interface.md." >&2
     exit 3
 fi
 echo "[PASS] Device OK: $MODEL | $SOC | $DATA_MOUNT free=${AVAIL_KB} KiB"

@@ -64,10 +64,14 @@ if [ ! -d "$WWW_DIR" ] || [ ! -w "$WWW_DIR" ] || [ ! -f "$WWW_DIR/css/styleJio.c
 fi
 
 NOSPACE="$(cat "$NOSPACE_FILE" 2>/dev/null || echo 0)"
-AVAIL_KB="$(df -k "$DATA_MOUNT" | tail -n 1 | awk '{print $4}')"
+RES_EBS="$(cat /sys/class/ubi/ubi0_1/reserved_ebs 2>/dev/null || echo NA)"
+DF_LINE="$(df -k "$DATA_MOUNT" | tail -n 1)"
+TOTAL_KB="$(printf '%s\n' "$DF_LINE" | awk '{print $2}')"
+AVAIL_KB="$(printf '%s\n' "$DF_LINE" | awk '{print $4}')"
 if [ "$NOSPACE" = "1" ] || [ -z "$AVAIL_KB" ] || [ "$AVAIL_KB" -lt 1024 ]; then
-    echo "[FAIL] Insufficient free space on $DATA_MOUNT (${AVAIL_KB:-0} KiB free, nospace=$NOSPACE)." >&2
-    echo "       Do NOT delete system files. See UBIFS recovery in JODU51741_NetCraft_Interface.md." >&2
+    echo "[FAIL] Insufficient free space on $DATA_MOUNT (${AVAIL_KB:-0} KiB free of ${TOTAL_KB:-?} KiB, reserved_ebs=$RES_EBS, nospace=$NOSPACE)." >&2
+    echo "       Stock JODU51741 firmware caps usrfs at 21 LEBs inside a 96-LEB volume." >&2
+    echo "       Do NOT delete system files. Expand /data cleanly first per README.md / JODU51741_NetCraft_Interface.md." >&2
     exit 3
 fi
 echo "[PASS] Device OK: $MODEL | $SOC | $DATA_MOUNT free=${AVAIL_KB} KiB"
@@ -289,6 +293,57 @@ echo "       Hard-refresh your browser (Ctrl+Shift+R)."
 NETCRAFT_ROLLBACK_EOF
 sh /tmp/nc_rollback.sh && rm -f /tmp/nc_rollback.sh
 ```
+
+---
+
+### Troubleshooting: `0 KiB free` on `/data` (Stock JODU51741 Firmware Limit)
+
+If a freshly flashed/stock JODU51741 prints:
+
+```text
+[FAIL] Insufficient free space on /data (0 KiB free of 3496 KiB, reserved_ebs=96, nospace=0).
+```
+
+This happens because factory firmware builds the `usrfs` UBIFS superblock for **21 LEBs (~3.4 MiB usable)** even though UBI volume `/dev/ubi0_1` already reserves **96 LEBs (~23.2 MiB total / ~18.2 MiB usable)**. You cannot install theme files onto `/data/www` until `/data` has free space.
+
+**Do not delete system files inside `/data`, and never flash another unit's `usrfs` image onto your router.** Instead, safely expand your own router's `/data` volume once using WSL Ubuntu / Linux (`mtd-utils`) + SSH:
+
+1. **Confirm geometry on the ODU:**
+   ```sh
+   ssh root@192.168.225.1 "df -k /data; cat /sys/class/ubi/ubi0_1/reserved_ebs /sys/class/ubi/ubi0_1/usable_eb_size"
+   ```
+   *(Expected: `96` reserved EBS, `253952` usable EB size, `3496` KiB total / `0` KiB free.)*
+
+2. **Back up THAT router's `/data` tree and build an expanded UBIFS image in WSL / Linux:**
+   ```bash
+   mkdir -p ~/jodu51741-usrfs && cd ~/jodu51741-usrfs
+   ssh root@192.168.225.1 "tar -cf - -C /data ." > usrfs-backup.tar
+   mkdir -p rootfs_data && sudo tar --numeric-owner -xpf usrfs-backup.tar -C rootfs_data
+   sudo mkfs.ubifs -r rootfs_data -m 4096 -e 253952 -c 96 -x lzo -o usrfs-expanded.ubifs
+   sha256sum usrfs-expanded.ubifs
+   ```
+
+3. **Upload to RAM `/tmp`, verify checksum, unmount cleanly, flash `/dev/ubi0_1`, and remount (~14 MiB free):**
+   ```bash
+   scp -O usrfs-expanded.ubifs root@192.168.225.1:/tmp/usrfs-expanded.ubifs
+   ssh root@192.168.225.1 '
+     set -e
+     sha256sum /tmp/usrfs-expanded.ubifs
+     systemctl stop jio_edc.service || true
+     start-stop-daemon -K -n lighttpd || killall lighttpd || true
+     sleep 1
+     umount /data
+     ubiupdatevol /dev/ubi0_1 /tmp/usrfs-expanded.ubifs
+     rm -f /tmp/usrfs-expanded.ubifs
+     systemctl start data.mount || mount -t ubifs ubi0:usrfs /data
+     systemctl start jio_edc.service || true
+     lighttpd -f /data/lighttpd.conf || true
+     df -h /data
+   '
+   ```
+   *(Only proceed with `ubiupdatevol` if `umount /data` succeeds cleanly. Keep `usrfs-backup.tar` safely on your PC.)*
+
+4. Once `df -h /data` reports `~14M` free, run the copy-paste installer (`install.sh`) or `.\install.ps1` cleanly.
 
 ---
 
