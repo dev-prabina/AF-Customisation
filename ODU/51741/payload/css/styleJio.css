@@ -1,0 +1,1029 @@
+/* JODU51741 ARGON LIGHT THEME - BEGIN */
+@import url("/css/argon-odu-light.css?v=3.2.0-nc2");
+/* JODU51741 ARGON LIGHT THEME - END */
+/* Jio defined font */
+@font-face{font-family:JioType;src:url('/fonts/JioType-Regular.ttf') format('truetype');font-weight:normal;font-style:normal;font-display:block}
+@font-face{font-family:JioType;src:url('/fonts/JioType-Light.ttf') format("truetype");font-weight:300;font-style:normal;font-display:block}
+@font-face{font-family:JioType;src:url('/fonts/JioType-Black.ttf') format("truetype");font-weight:900;font-style:normal;font-display:block}
+@font-face{font-family:JioType;src:url('/fonts/JioType-LightItalic.ttf') format("truetype");font-weight:300;font-style:italic;font-display:block}
+@font-face{font-family:JioType;src:url('/fonts/JioType-Bold.ttf') format("truetype");font-weight:700;font-style:normal;font-display:block}
+@font-face{font-family:JioType;src:url('/fonts/JioType-MediumItalic.ttf') format("truetype");font-weight:500;font-style:italic;font-display:block}
+@font-face{font-family:JioType;src:url('/fonts/JioType-Medium.ttf') format("truetype");font-weight:500;font-style:normal;font-display:block}
+
+/* Jio defined color */
+:root {
+    --primaryjiomint: #00AFAA;
+    --whiteColor: #ffffff;
+    --tertiaryJioPetrol: #007481;
+    --errorColor: #DD333C;
+    --headingText: #666666;
+    --warningColor: #DE6421;
+    --inputBorder: #D3D3D3;
+    --secondaryJioMarigold: #FFA400;
+    --disabledText: #B5B5B5;
+    --pageBG: #EBEBEB;
+    --selectBG: #F4F4F4;
+    --inputtext: #252525;
+	--tdwarningColor: #C71720;
+}
+
+/* special hack */
+/* hidding scrollbar for chrome and edge, this fixes screen shaking issue. */
+::-webkit-scrollbar {
+  width: 0px!important;
+}
+
+/* Need this style for <a> tag without href value. */
+a:hover {cursor: pointer;}
+
+/* shadow area issue on resolution 360x640 */
+.offcanvas-backdrop {width: 100% !important;height:100% !important;}
+
+/* style for menu, applied to all screen size */
+body {font-family: JioType;height: 100%;width: 100%; display: table; min-height: 100vh;}
+.pad1l {padding-left: 12px;}
+.spdDeviceType {font: normal normal 500 28px/33px JioType;color: var(--whiteColor);}
+.spdModelName {font: normal normal 300 20px/24px JioType;color: var(--whiteColor);}
+
+.spdExpandMenu, .spdOcMenu {background: var(--primaryjiomint);}
+.spdExpandMenu {height: 72px;}
+.spdOcMenu {width: 312px;}
+.navbar-toggler:focus {box-shadow: unset;}
+.navbar-toggler + div {padding-left: 24px;}
+img[src="/images/jioLogoMarigold.svg"] {width: 48px; height: 48px;}
+.offcanvas-body img[src="/images/jioLogoMarigold.svg"] {width: 96px; height: 96px;}
+nav {padding-top: 16px !important;}
+
+.navbar-expand-xl .offcanvas-body > ul { padding-top: 48px !important; }
+.navbar-expand-xl .offcanvas-body ul li {
+    background: var(--tertiaryJioPetrol) !important;
+    border-radius: 24px !important;
+}
+.navbar-expand-xl .offcanvas-body > ul > li:not(:first-child) {margin-top: 24px !important;}
+.navbar-expand-xl .offcanvas-body ul li .nav-link{color: var(--whiteColor) !important; padding-left: 14px !important;}
+.nav-item img {width: 20px;height: 20px;}
+ul li ul li img {visibility: hidden;}
+ul li a {transition: none !important;}
+a > span {margin-left: 12px;}
+
+.navbar-expand-xl .offcanvas-body {padding: 0px 24px 0px 24px !important;}
+
+.navbar-expand-xl img[src="/images/iconSearch.svg"] {cursor:pointer;}
+img[src="/images/iconUser.svg"],img[src="/images/iconUserWhite.svg"] {weight: 36px; height: 36px}
+img[src="/images/iconSearch.svg"] {weight: 24px; height: 24px}
+
+/* style for login.html */
+.form-floating>.form-control:focus~label, .form-floating>.form-control:not(:placeholder-shown)~label, .form-floating>.form-select~label{
+    opacity: 1 !important;
+    color: #00AFAA !important;
+}
+
+/* style for search menu */
+#_mySearchMenu,#_myPopSearchMenu,#_myLoginMenu {
+    list-style-type: none;
+    padding: 0;
+    margin: 0;
+    z-index: 100;
+    position: fixed;
+    top: 80px;
+    background: var(--whiteColor);
+    box-shadow: 0px 10px 20px #00000029;
+    border-radius: 6px;
+    opacity: 1;
+}
+#_mySearchMenu li a,#_myPopSearchMenu li a,#_myLoginMenu li a{
+    color: var(--headingText);
+    text-align: left;
+    text-decoration: none;
+    padding: 4px 8px 4px 8px;
+    display: block;
+    border-radius: 2px;
+}
+#_mySearchMenu li a:hover,#_myPopSearchMenu li a:hover {
+    color: var(--primaryjiomint);
+    background: var(--selectBG);
+}
+#_mySearchMenu li {display:none;}
+#_myPopSearch {padding: .375rem;}
+#_myPopSearchMenu {position: unset;}
+#_myLoginMenu {right: 12px;}
+
+/* style for mainContent, applied to all screen size */
+.mainContent {background: var(--pageBG); padding: 12px 24px 0px 24px; width: 100%;height: 100%;min-height: 100vh;}
+.mainTitleH {height: 36px}
+.lSearchBar {
+    background: var(--whiteColor);
+    border-right: 0;
+    border-radius: 18px 0px 0px 18px;
+}
+.rSearchBar {
+    background: var(--whiteColor);
+    border-left: 0 !important;
+    border-radius: 0px 18px 18px 0px;
+    outline: none;
+}
+.userPadding {padding-left: 24px;}
+.menuIconPadding{padding: 8px;}
+
+/* Card view border */
+.fxCardViewBorder {
+    padding-top: calc(1.5rem * .5);
+    padding-bottom: calc(1.5rem * .5);
+    border-radius: 12px;
+    box-shadow: 0px 3px 6px #00000029;
+}
+
+.fxCardViewBorder .inCard_SaveBtn {
+  background-color: var(--secondaryJioMarigold);
+  color: var(--whiteColor);
+  font: normal normal 500 16px/19px JioType;
+  border: none;
+  cursor: pointer;
+  border-radius: 24px;
+  text-align: center;
+}
+
+.fxCardViewBorder .inCard_SaveBtn:disabled{
+  background-color: var(--disabledText);
+}
+
+.fxCardViewBorder .calendar_btn {
+  background-color: var(--primaryjiomint);
+  color: var(--whiteColor);
+  font: normal normal 500 16px/19px JioType;
+  border: none;
+  cursor: pointer;
+  border-radius: 24px;
+  text-align: center;
+}
+
+.cardViewTitleBtn {
+  float: right;
+  background-color: var(--whiteColor);
+  border: none;
+  color: var(--headingText);
+  text-align: right;
+  font: normal normal 500 20px/24px JioType;
+  letter-spacing: 0px;
+}
+
+.cardViewSortBtn {
+  float: right;
+  vertical-align:middle;
+  background-color: transparent;
+  border: none;
+}
+
+.cardViewSmsBtn {
+  float: left;
+}
+.cardViewSmsTitleBtn {
+  float: left;
+  cursor: pointer;
+  background-color: var(--secondaryJioMarigold);
+  border: none;
+  border-radius: 40px;
+  margin: 0 0 0 24px;
+  text-align: center;
+  vertical-align:middle;
+  color: var(--whiteColor);
+  font: normal normal 500 20px/24px JioType;
+  width: 40px;
+  height: 40px;
+  letter-spacing: 0px;
+}
+.compose-text,
+.createContact{
+  margin: 0;
+}
+.compose-text:after,
+.createContact:after {
+  content: "";
+}
+.delete-text:after,
+.moveToGroup {
+  content: "";
+}
+.cardViewSmsTitleBtn:disabled {
+  background-color: var(--disabledText);
+}
+.cardViewSmsTitleBtn > img{
+  margin:auto;
+  padding: 2px 2px;
+}
+
+.previous-btn {
+  border: none;
+  float: right;
+  padding: 4px 6px 4px 0;
+}
+
+.next-btn {
+  border: none;
+  float: right;
+  padding: 4px 0 4px 6px;
+}
+
+.cardViewSmsTableNum {
+  float: right;
+  height: 40px;
+  line-height:40px !important;
+  color: var(--headingText);
+  text-align: center;
+  font: normal normal 500 16px/19px JioType;
+  padding-right: 0px;
+  padding-left: 0px;
+  letter-spacing: 0px;
+  background-color: unset;
+  border-color: unset;
+  opacity: 1;
+}
+.cardViewSmsTableNum:after {
+    content: "" !important;
+    display: inline-block;
+    margin-left: unset;
+    vertical-align: unset;
+    border-top: unset;
+    border-right: unset;
+    border-bottom: unset;
+    border-left: unset;
+}
+.cardViewSmsTableNum:hover {
+    color: var(--headingText);
+    background-color: unset;
+    border-color: unset;
+}
+ .sms-dropdown-item {
+    color: var(--disabledText);
+    text-align: center;
+    font: normal normal 500 16px/19px JioType;
+}
+ .sms-dropdown-item:hover {
+    color: var(--headingText);
+ }
+
+.cardViewText{
+	background-color: var(--whiteColor);
+    text-align: left;
+    color: var(--headingText);
+    font: normal normal 500 18px/21px JioType;
+    letter-spacing: 0px;
+    opacity: 1;
+}
+.cardViewInputText{
+    border: none;
+    border-radius: 0px;
+	background-color: var(--whiteColor);
+    text-align: left;
+    width: 100%;
+    padding-left: 0px;
+    color: var(--headingText);
+    font: normal normal 500 18px/21px JioType;
+    letter-spacing: 0px;
+}
+.cardViewInputTextWithLabel{
+    border: none;
+    border-radius: 0px;
+	background-color: var(--whiteColor);
+    text-align: left;
+    width: 49%;
+    padding-left: 0px;
+    color: var(--headingText);
+    font: normal normal 500 18px/21px JioType;
+    letter-spacing: 0px;
+}
+.cardViewInputTextWithLabel:disabled,
+.cardViewInputText:disabled {
+    color: var(--disabledText);
+}
+
+.cardViewInputText:focus,
+.cardViewInputTextWithLabel:focus{
+    outline: none !important;
+}
+
+.cardViewInputErrorText {
+    display:none;
+    padding-top: unset !important;
+    color: var(--errorColor);
+    text-align: left;
+    font: normal normal 500 12px/14px JioType;
+}
+/* Hide "up arrow" and "down arrow" of a <input type="number"> */
+input[type=number]::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+}
+input[type=number] {
+  -moz-appearance:textfield;
+}
+.cardViewInputSubLabel{
+    float: right;
+    color: var(--disabledText);
+    text-align: right;
+    vertical-align: bottom;
+	padding-right: 8px;
+    width: 45%;
+    font: normal normal 300 12px/14px JioType;
+    letter-spacing: 0px;
+}
+
+.cardViewSelect{
+    border: none;
+    border-bottom:1px solid var(--inputBorder);
+    border-radius: 0px;
+	background-color: var(--whiteColor);
+    text-align: left;
+    color: var(--headingText);
+    font: normal normal 500 18px/21px JioType;
+    letter-spacing: 0px;
+}
+
+.cardViewSelect:hover{
+	background-color: var(--whiteColor);
+    border-bottom:1px solid var(--inputBorder);
+    color: var(--headingText);
+}
+
+.cardViewSelect:focus{
+	background-color: var(--whiteColor);
+    border-bottom:1px solid var(--inputBorder);
+    color: var(--headingText);
+}
+
+.cardViewSelectDownRight{
+    border: none;
+    border-radius: 0px;
+	background-color: var(--whiteColor);
+    width: 10%;
+    padding-left: 0;
+    padding-right: 0;
+    text-align: center;
+    color: var(--headingText);
+    font: normal normal 500 18px/21px JioType;
+    letter-spacing: 0px;
+}
+.cardViewSelectDownLeft{
+    border: none;
+    border-radius: 0px;
+	background-color: var(--whiteColor);
+    width: 87%;
+    padding-left: 0;
+    padding-right: 0;
+    text-align: left;
+    color: var(--headingText);
+    font: normal normal 500 18px/21px JioType;
+    letter-spacing: 0px;
+}
+
+.cardViewSelectDownRight:hover{
+	background-color: var(--whiteColor);
+    color: var(--headingText);
+}
+.cardViewSelectDownLeft:hover{
+	background-color: var(--whiteColor);
+    color: var(--headingText);
+}
+
+.cardViewSelectDownRight:focus{
+	background-color: var(--whiteColor);
+    color: var(--headingText);
+}
+.cardViewSelectDownLeft:focus{
+	background-color: var(--whiteColor);
+    color: var(--headingText);
+}
+
+.cardViewSelectDownLeft:disabled,
+.cardViewSelectDownRight:disabled {
+    background-color: var(--whiteColor);
+    color: var(--disabledText);
+}
+
+.dropdown-menu > li > a:hover,
+.dropdown-menu > li > a:focus {
+  text-decoration: none;
+  background-color: var(--selectBG);
+}
+
+.dropdown-menu > li > label:hover,
+.dropdown-menu > li > label:focus {
+  text-decoration: none;
+  background-color: var(--selectBG);
+}
+
+.fxCardViewBorder .cardViewTitle {
+    color: var(--headingText);
+    text-align: left;
+    font: normal normal 500 20px/24px JioType;
+    letter-spacing: 0px;
+}
+
+.fxCardViewBorder .cardViewTd {
+    color: var(--headingText);
+    text-align: left;
+    vertical-align:middle;
+    font: normal normal 300 18px/21px JioType;
+    letter-spacing: 0px;
+}
+
+.fxCardViewBorder .cardViewTdWithSwitch {
+    color: var(--headingText);
+    text-align: left;
+    vertical-align:middle;
+    letter-spacing: 0px;
+}
+
+.fxCardViewBorder .cardViewTdWarning {
+    color: var(--tdwarningColor);
+	text-align: left;
+	font: normal normal 500 12px/14px JioType;
+	letter-spacing: 0px;
+	opacity: 1;
+}
+.fxCardViewBorder .cardViewNoteTitle{
+    color: var(--warningColor);
+	text-align: left;
+	font: normal normal 500 12px/14px JioType;
+	letter-spacing: 0px;
+}
+.fxCardViewBorder .cardViewNoteInfo{
+    color: var(--warningColor);
+	text-align: left;
+	font: italic normal 300 12px/14px JioType;
+	letter-spacing: 0px;
+}
+
+.switch_check {
+    appearance: none;
+    width: 4rem;
+    padding-left: 2rem;
+    border-radius: 1rem;
+    border: 2px solid var(--headingText);
+    background: radial-gradient(circle 0.7rem, var(--primaryjiomint) 100%, transparent calc(100% + 1px)) #ccc -1rem;
+    background-color:var(--whiteColor);
+    transition: 0.3s ease-in-out;
+}
+
+.switch_check:focus {
+    border-color: #86b7fe;
+    outline: 0;
+    box-shadow: 0 0 0 0.25rem rgba(13, 110, 253, 0.25);
+}
+
+.switch_check::before {
+    font-size:large;
+    content: "Off";
+    color: var(--headingText);
+}
+
+.switch_check:checked {
+    padding-left: 0.5rem;
+    border: 2px solid var(--whiteColor);
+    background: radial-gradient(circle 0.7rem, white 100%, transparent calc(100% + 1px)) #ccc -1rem;
+    background-color: var(--primaryjiomint);
+    background-position: 1rem;
+}
+
+.switch_check:checked::before {
+    font-size:large;
+    content: "On";
+    color: var(--whiteColor);
+}
+
+.switch_check:disabled {
+    border: 2px solid var(--disabledText);
+/*
+    background: radial-gradient(circle 0.5rem, var(--whiteColor) 100%, var(--disabledText) calc(100% + 4px), transparent) #ccc -1rem;
+*/
+    background: radial-gradient(circle 0.7rem, var(--disabledText) 100%, transparent calc(100% + 1px)) #ccc -1rem;
+    background-color:var(--whiteColor);
+}
+
+.switch_check:disabled::before {
+    color: var(--disabledText);
+}
+
+.switch_check:checked:disabled {
+    padding-left: 0.5rem;
+    border: 2px solid var(--disabledText);
+    background: radial-gradient(circle 0.7rem, white 100%, transparent calc(100% + 1px)) #ccc -1rem;
+    background-color: var(--disabledText);
+    background-position: 1rem;
+}
+
+.switch_check:checked:disabled::before {
+    color: var(--whiteColor);
+}
+
+.cardViewTable{
+
+}
+.cardViewTable > tbody > tr > td > label > img,
+.cardViewTable > tbody .btn > img{
+  padding-right:16px;
+}
+.cardViewTable > tbody .sms-action .btn > img{
+  padding: 0 0 0 16px;
+}
+.cardViewTable > tbody .btn {
+  background-color: var(--whiteColor); /* Blue background */
+  border: none; /* Remove borders */
+  padding: unset;
+  cursor: pointer; /* Mouse pointer on hover */
+}
+.cardViewTable > tbody > tr .btn {
+  background-color: unset;
+  border: none; /* Remove borders */
+  padding: unset;
+  cursor: pointer; /* Mouse pointer on hover */
+}
+.cardViewTable > tbody .sms-btn {
+  float: right;
+}
+
+.cardViewTable > tbody .btn:hover {
+  background-color: var(--whiteColor);
+}
+
+.cardViewTable > tbody > tr .btn:hover {
+  background-color: unset;
+}
+
+.w-20 {
+    width: 20%;
+}
+.w-33 {
+    width: 33.33%;
+}
+
+.cardViewTableFirstTR{
+    background-color:var(--pageBG);
+    height: 48px;
+}
+.cardViewTableFirstTD{
+    vertical-align:middle;
+    border:2px solid white;
+    border-collapse: collapse;
+    letter-spacing: 0px;
+}
+.cardViewTableFirstTD label{
+    padding-left: 0px;
+    vertical-align:middle;
+    color: var(--headingText);
+    text-align: left;
+    font: normal normal 500 18px/32px JioType;
+}
+.cardViewTableTR{
+    height: 48px;
+    border-bottom:1px var(--inputBorder) solid;
+}
+
+.cardViewTableTD{
+    vertical-align:middle;
+    letter-spacing: 0px;
+}
+.cardViewTableTD label{
+    padding-left: 0px;
+    text-align: left;
+    font: normal normal 300 18px/21px JioType;
+    color: var(--inputtext);
+}
+.sms-date label{
+    float: right;
+}
+.sms-content{
+    max-width: 250px;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.fx_Checkbox {
+    appearance: none;
+    width: 1.5rem;
+	height: 1.5rem;
+	border-radius: 2px;
+    background-color: var(--whiteColor);
+/*
+    border: 1px solid var(--headingText);
+	text-align:center;
+*/
+    margin-right: 10px;
+}
+
+.fx_Checkbox:focus {
+    border-color: #86b7fe;
+    outline: 0;
+    box-shadow: 0 0 0 0.25rem rgba(13, 110, 253, 0.25);
+}
+
+.fx_Checkbox::before {
+    vertical-align:middle;
+    content: url(/images/iconCheckbox.svg);
+}
+
+.fx_Checkbox:checked {
+/*
+    border: 1px solid var(--primaryjiomint);
+*/
+    border: none;
+    background-color: var(--whiteColor);
+}
+
+.fx_Checkbox:checked::before {
+    vertical-align:middle;
+    content: url(/images/iconCheckboxSelected.svg);
+/*
+    font-size:xx-small;
+	content:"\2714";
+    color: var(--whiteColor);
+*/
+}
+
+.fx_Checkbox:disabled::before {
+    content: url(/images/iconCheckboxDisabled.svg);
+}
+
+.fx_Checkbox:checked:disabled::before {
+    content: url(/images/iconCheckboxSelectedDisabled.svg);
+}
+
+.offcanvas-backdrop {width: 100% !important;height:100% !important;}
+
+.fx_mobile {
+    display:block;
+}
+.fx_pc_xl {
+    display:none;
+}
+.fx_pc {
+    display:none;
+}
+
+.modal-content img {width: 36px; height:36px;}
+.modal-body .d-flex {
+    padding-top: 12px;
+}
+/* model style start */
+.loadingModal .modal-content {height: 180px;border-radius: 12px;}
+.loadingModal .modal-content img {width: 96px; height:96px;}
+.loadingModal .modal-dialog {max-width: 732px}
+.loadingModal .modal-body .d-flex {padding-top: 24px;}
+.loadingModal .loadingModal_text{font: normal normal 300 24px/26px JioType;}
+
+.dialog_modal .modal-content { height: auto; border-radius: 12px;}
+.dialog_modal .modal-dialog {max-width: 500px;max-height: 700px}
+.dialog_modal .modal-body .d-flex {padding-top: 12px;}
+.modal .inModalTitle {
+    display: flex;
+    color: var(--headingText);
+    text-align: left;
+    vertical-align:middle;
+    font: normal normal 300 18px/21px JioType;
+    letter-spacing: 0px;
+}
+.modal .inModalDivWithSwitch {
+    color: var(--headingText);
+    text-align: left;
+    vertical-align:middle;
+    letter-spacing: 0px;
+}
+.modal .inTable_modal_text{
+    color: var(--headingText);
+    text-align: left;
+    vertical-align:middle;
+    font: normal normal 500 18px/21px JioType;
+    letter-spacing: 0px;
+    opacity: 1;
+}
+.dialog_modal .dialog_modal_header{
+    text-align: left;
+    font: normal normal 300 24px/29px JioType;
+    letter-spacing: 0px;
+    color: var(--headingText);
+    opacity: 1;
+}
+.dialog_modal .dialog_modal_text{
+    font: normal normal 300 20px/24px JioType;
+    letter-spacing: 0px;
+    color: var(--headingText);
+    opacity: 1;
+}
+.dialog_modal .dialog_modal_warning{
+    font: normal normal 300 20px/24px JioType;
+    letter-spacing: 0px;
+    color: var(--warningColor);
+    opacity: 1;
+}
+.dialog_modal .modal-header{
+    border-bottom: none;
+    padding: 1.5rem;
+}
+.dialog_modal .modal-body{
+    padding: 1.5rem;
+}
+.dialog_modal .inModal_Btn{
+    margin: 24px 0 30px 0;
+    width: 264px;
+    height: 48px;
+    background-color: var(--secondaryJioMarigold);
+    color: var(--whiteColor);
+    font: normal normal 500 16px/19px JioType;
+    border: none;
+    cursor: pointer;
+    border-radius: 24px;
+    text-align: center;
+}
+.dialog_modal .inModal_Btn:disabled{
+    background-color: var(--disabledText);
+}
+.modal-body .smsTextInput {
+    border: none;
+    border-bottom: 2px solid var(--inputBorder);
+    border-radius: 0;
+    color: var(--headingText);
+    text-align: left;
+    font: normal normal 500 18px/21px JioType;
+}
+.modal-body .smsTextarea {
+    border: 2px solid var(--inputBorder);
+    resize: none;
+    height: 180px;
+    color: var(--headingText);
+    text-align: left;
+    font: normal normal 500 18px/21px JioType;
+}
+/* model style end */
+/* Special style for mobile screen size: start */
+
+.mobile_cardView {
+    padding-top: calc(1.5rem * .5);
+    padding-bottom: calc(1.5rem * .5);
+    padding-right: 0;
+    padding-left: 0;
+}
+
+.mobile_sms_cardView {
+    padding-top: 1.5rem;
+    padding-bottom: 1.5rem;
+    padding-right: 1.5rem;
+    padding-left: 1.5rem;
+}
+
+
+.mobile_cardView .card {
+    border: none;
+}
+
+.mobile_cardView .card .card-header {
+    background-color:var(--whiteColor);
+    border-bottom: none;
+}
+.mobile_cardView .card .card-header > a {
+    border: none;
+    width: 100%;
+    text-align: left;
+    color: var(--primaryjiomint);
+    font: normal normal 500 18px/21px JioType;
+    letter-spacing: 0px;
+}
+.mobile_cardView .card .card-header > a > img {
+    float: right;
+}
+
+.mobile_cardView .cardViewTableTR > th {
+    padding: 0;
+}
+.mobile_cardView .cardViewTableTR .card .card-header {
+    background-color:var(--whiteColor);
+    border-bottom: none;
+    padding: .5rem .5rem;
+}
+.mobile_cardView .cardViewTableTR .card .card-header > a {
+    border: none;
+    width: calc(100% - 39px);
+    height: 24px;
+    color: var(--inputtext);
+    text-align: left;
+    vertical-align:middle;
+    font: normal normal 500 16px/19px JioType;
+    letter-spacing: 0px;
+}
+.mobile_cardView .cardViewTableTR .card .card-header > a > label {
+    float: right;
+    padding: 5px 0;
+    color: var(--inputtext);
+    text-align: right;
+    font: normal normal 500 12px/14px JioType;
+}
+.mobile_cardView .cardViewTableTR .card .card-header > img {
+    float: right;
+    width: 24px;
+    height: 24px;
+    display: none;
+}
+.mobile_cardView .cardViewTableTR .card .card-header .sms-more-btn::after {
+    margin-left: unset;
+    vertical-align: unset;
+    border-top: unset;
+    border-right: unset;
+    border-bottom: unset;
+    border-left: unset;
+    content: url(/images/iconMoreVertical.svg);
+}
+.mobile_cardView .cardViewTableTR .card .card-header .sms-more-btn {
+    display: none;
+    float: right;
+    vertical-align:middle;
+    width: 24px;
+    height: 24px;
+}
+.mobile_cardView .cardViewTableTR .card .card-body {
+    background-color:var(--selectBG);
+}
+.mobile_cardView .cardViewTableTR .mobile-sms-date{
+    width: 100%;
+    color: var(--inputtext);
+    text-align: right;
+    font: normal normal 500 12px/14px JioType;
+}
+.mobile_cardView .cardViewTableTR .mobile-sms-content{
+    color: var(--inputtext);
+    text-align: left;
+    font: normal normal 300 14px/16px JioType;
+}
+/* Special style for mobile screen size: end */
+
+/* Special style for specific screen size */
+@media only screen and (min-width: 576px) {
+.mainContent {background: var(--pageBG); padding: 12px 80px 0px 80px; width: 100%;height: 100%;}
+#_myLoginMenu {right: 48px;}
+.fx_mobile {
+    display:none;
+}
+.fx_pc_xl {
+    display:block;
+}
+.fx_pc {
+    display:none;
+}
+
+.cardViewText{
+    padding: 6px 0px 6px 12px;
+}
+.cardViewInputText{
+    padding: 6px 0px 6px 12px;
+}
+.cardViewInputTextWithLabel{
+    padding: 6px 0px 6px 12px;
+}
+.cardViewInputSubLabel{
+	padding: 12px 8px 6px 0px;
+}
+
+.cardViewSelectDownRight{
+
+}
+.cardViewSelectDownLeft{
+    padding-left: 12px;
+}
+
+.cardViewTable{
+
+}
+.cardViewTable > tbody > tr > td > label > img,
+.cardViewTable > tbody .btn > img{
+  padding-right:24px;
+}
+.cardViewTable > tbody .sms-action .btn > img{
+  padding: 0 0 0 24px;
+}
+.cardViewTableFirstTR{
+    height: 60px;
+}
+.cardViewTableFirstTD{
+
+}
+.cardViewTableFirstTD label{
+    padding-left: 16px;
+}
+.cardViewTableTR{
+    height: 60px;
+}
+.cardViewTableTD{
+
+}
+.cardViewTableTD label{
+    padding-left: 16px;
+}
+.sms-date label{
+    padding-left: 0px;
+    padding-right: 16px;
+}
+
+.cardViewSmsTableNum {
+  padding-right: 24px;
+}
+
+.compose-text,
+.createContact {
+  margin: 0 0 0 24px;
+}
+
+.previous-btn {
+  padding: 4px 12px 4px 0;
+}
+
+.next-btn {
+  padding: 4px 0 4px 12px;
+}
+/* model style start */
+.loadingModal .modal-dialog {max-width: 540px}
+
+.dialog_modal .modal-content {width:720px; height:360px; border-radius: 12px;}
+.dialog_modal .modal-dialog {max-width: 732px}
+.dialog_modal .modal-body .d-flex {padding-top: 24px;}
+.dialog_modal .dialog_modal_header{
+    font: normal normal 300 32px/36px JioType;
+}
+.dialog_modal .dialog_modal_text{
+    font: normal normal 300 24px/36px JioType;
+}
+.dialog_modal .dialog_modal_warning{
+    font: normal normal 300 24px/36px JioType;
+}
+.dialog_modal .inModal_Btn{
+    position: absolute;
+    left: 228px;/*(720/2)-132*/
+    bottom: 24px;
+    margin: unset;
+    font: normal normal 500 16px/19px JioType;
+}
+/* model style end */
+}
+
+@media only screen and (min-width: 768px) {
+
+.cardViewSmsBtn {
+  float: right;
+}
+.cardViewSmsTitleBtn {
+  float: left;
+  margin: 0 24px 0 0;
+}
+.compose-text,
+.createContact {
+  margin: 0 24px 0 0;
+}
+
+}
+
+@media only screen and (min-width: 1200px) {
+/* style for menu */
+.spdMenuHeight {height: 100%; display: table-row;}
+.spdExpandMenu {flex-grow: 0; width: 360px; height: 100%; display: table-cell;}
+.navbar-expand-xl .offcanvas-body {padding: 30px 48px 0px 48px !important;}
+.spdDeviceType {font: normal normal 500 36px/42px JioType;padding-left: unset;}
+
+/* style for mainContent */
+.mainContent {padding: 36px 48px 0px 48px;display: table-cell; width: calc(100vw - 360px);position: fixed;overflow-y:scroll;}
+
+}
+
+@media only screen and (min-width: 1400px) {
+
+.cardViewSmsTitleBtn {
+  border-radius: 24px;
+  text-align: left;
+  vertical-align:middle;
+  width: unset;
+  padding-right: 24px;
+}
+.compose-text:after {
+  content: "Compose SMS";
+}
+.createContact:after {
+  content: "Create Contact";
+}
+.delete-text:after {
+  content: "Delete Selected";
+}
+.moveToGroup:after {
+  content: "Move to Group";
+}
+.cardViewSmsTitleBtn > img{
+  padding: 0 6px;
+}
+
+.fx_mobile {
+    display:none;
+}
+.fx_pc_xl {
+    display:none;
+}
+.fx_pc {
+    display:block;
+}
+
+}
+

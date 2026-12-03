@@ -1,0 +1,25 @@
+JODU51741 NetCraft Argon Light Theme — Font & Theme Provenance Notice
+=====================================================================
+
+1. Upstream Theme Reference & Fonts
+   Repository : https://github.com/jerrykuku/luci-theme-argon
+   Release    : v3.2.0 (tag commit 1917d2f, released 2026-11-24)
+   License    : Apache License 2.0 (see accompanying LICENSE file in this directory)
+
+2. Bundled Font Assets (copied directly from htdocs/luci-static/argon/fonts/ of v3.2.0)
+   - GoogleSans-Regular.woff2  (53,304 bytes)
+     Used via @font-face font-family: 'Google Sans' for all UI body, navigation,
+     headings, forms, tables, modals, and status badges (fallback stack:
+     "Google Sans", "Microsoft Yahei", "WenQuanYi Micro Hei", sans-serif,
+     "Helvetica Neue", "Helvetica", "Hiragino Sans GB").
+   - TypoGraphica.woff2        (14,284 bytes)
+     Used via @font-face font-family: 'TypoGraphica' for the NetCraft sidebar
+     and login brand wordmarks, matching upstream Argon less/layout.less &
+     less/sysauth.less.
+
+3. Copyright & Attribution
+   Original OpenWrt Argon theme portions Copyright (C) jerrykuku and
+   luci-theme-argon contributors, licensed under the Apache License, Version 2.0.
+   JODU51741 NetCraft adaptation files preserve upstream license notices and
+   bundle these font assets locally in /data/www/fonts/ so the router Web UI
+   requires zero external internet access.
